@@ -1,0 +1,3014 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELETRÔNICA DIGITAL | Assistência Técnica Especializada</title>
+    <meta name="description" content="Assistência técnica especializada em conserto de video games, celulares, notebooks, computadores, tablets, televisões, recuperação de dados, caixas de som e antenas Wi-Fi. Serviço rápido com garantia de 90 dias!">
+    <meta name="keywords" content="assistência técnica, conserto video game, reparo playstation, conserto xbox, conserto celular, reparo notebook, manutenção computador, conserto tablet, reparo televisão, recuperação de dados, recuperar arquivos, caixa de som JBL, antena wifi, técnico especializado, eletrônica digital">
+    <meta property="og:title" content="ELETRÔNICA DIGITAL - Assistência Técnica Premium">
+    <meta property="og:description" content="Conserto rápido com garantia. Orçamento grátis e atendimento 24h! Recuperação de dados especializada.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80">
+    <meta property="og:url" content="https://eletronicadigital.com.br">
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <!-- Google Analytics GA4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX');
+
+      // Eventos personalizados
+      document.addEventListener('DOMContentLoaded', function() {
+        // Rastrear cliques no WhatsApp
+        document.querySelectorAll('a[href*="wa.me"], a[href*="whatsapp"]').forEach(link => {
+          link.addEventListener('click', function() {
+            gtag('event', 'whatsapp_click', {
+              'event_category': 'conversao',
+              'event_label': this.textContent || 'whatsapp_generico'
+            });
+          });
+        });
+
+        // Rastrear envio do formulário
+        document.getElementById('contactForm')?.addEventListener('submit', function() {
+          gtag('event', 'form_submit', {
+            'event_category': 'lead',
+            'event_label': 'form_contato'
+          });
+        });
+
+        // Rastrear visualização de serviços
+        const serviceObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const service = entry.target.querySelector('h3')?.textContent || 'servico_desconhecido';
+              gtag('event', 'service_view', {
+                'event_category': 'engajamento',
+                'event_label': service,
+                'non_interaction': true
+              });
+              serviceObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.service-card').forEach(card => {
+          serviceObserver.observe(card);
+        });
+      });
+    </script>
+    
+    <!-- Favicon SIMPLES -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%230066ff%22/><text x=%2250%22 y=%2265%22 font-family=%22Arial%22 font-size=%2245%22 fill=%22white%22 text-anchor=%22middle%22>ED</text></svg>">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #0066FF;
+            --primary-dark: #0052CC;
+            --secondary: #7B61FF;
+            --accent: #FF6B35;
+            --success: #00D68F;
+            --warning: #FFAA00;
+            --danger: #FF3D71;
+            --dark: #1A1B1F;
+            --light: #F8F9FA;
+            --gray: #8F9BB3;
+            --gray-light: #EDF1F7;
+            --gradient-primary: linear-gradient(135deg, #0066FF 0%, #7B61FF 100%);
+            --gradient-accent: linear-gradient(135deg, #FF6B35 0%, #FFAA00 100%);
+            --gradient-dark: linear-gradient(135deg, #1A1B1F 0%, #2E3A59 100%);
+            --gradient-success: linear-gradient(135deg, #00D68F 0%, #0095FF 100%);
+            --gradient-data: linear-gradient(135deg, #8A2BE2 0%, #4169E1 100%);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.12);
+            --shadow-xl: 0 30px 60px rgba(0, 0, 0, 0.15);
+            --radius: 20px;
+            --radius-sm: 12px;
+            --radius-xs: 8px;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+            font-weight: 400;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.2rem;
+            letter-spacing: -0.5px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 32px;
+            border-radius: var(--radius-xs);
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            outline: none;
+            font-family: 'Montserrat', sans-serif;
+            position: relative;
+            overflow: hidden;
+            width: fit-content;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: 0 10px 30px rgba(0, 102, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 102, 255, 0.4);
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25D366 0%, #1EBEA5 100%);
+            color: white;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(37, 211, 102, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-outline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: var(--gradient-primary);
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .btn-outline:hover {
+            color: white;
+            border-color: transparent;
+        }
+
+        .btn-outline:hover::before {
+            width: 100%;
+        }
+
+        .btn-data {
+            background: var(--gradient-data);
+            color: white;
+            box-shadow: 0 10px 30px rgba(138, 43, 226, 0.3);
+        }
+
+        .btn-data:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(138, 43, 226, 0.4);
+        }
+
+        /* WhatsApp Float Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #25D366 0%, #1EBEA5 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 12px 30px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: var(--transition);
+            animation: pulse 2s infinite;
+            text-decoration: none;
+        }
+
+        .whatsapp-svg {
+            width: 35px;
+            height: 35px;
+            fill: white;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 18px 35px rgba(37, 211, 102, 0.6);
+        }
+
+        /* Phone Float Button */
+        .phone-float {
+            position: fixed;
+            bottom: 110px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: var(--shadow);
+            z-index: 999;
+            animation: pulse 2s infinite;
+            animation-delay: 1s;
+            text-decoration: none;
+        }
+
+        .phone-float svg {
+            width: 25px;
+            height: 25px;
+            fill: white;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 18px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            padding: 15px 0;
+        }
+
+        .header.scrolled {
+            padding: 10px 0;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Logo Personalizada */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+        }
+
+        .logo-symbol {
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 900;
+            box-shadow: 0 8px 20px rgba(0, 102, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .logo-symbol::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+            animation: shine 3s infinite linear;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        /* Logo como SVG EMBUTIDO */
+        .logo-icon {
+            width: 28px;
+            height: 28px;
+            fill: white;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text h1 {
+            font-size: 1.6rem;
+            margin-bottom: 0;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text p {
+            font-size: 0.75rem;
+            color: var(--gray);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        /* Navegação */
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-weight: 700;
+            color: var(--dark);
+            position: relative;
+            padding: 8px 0;
+            font-size: 1rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gradient-primary);
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .phone-number {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            color: var(--dark);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .phone-number:hover {
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* SVG Icon para telefone */
+        .phone-icon {
+            width: 18px;
+            height: 18px;
+            fill: var(--primary);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark);
+            cursor: pointer;
+            padding: 8px;
+            border-radius: var(--radius-xs);
+            background: var(--gray-light);
+            z-index: 1001;
+        }
+
+        /* SVG para menu hamburguer */
+        .menu-icon {
+            width: 24px;
+            height: 24px;
+            fill: var(--dark);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 160px 0 80px;
+            background: linear-gradient(135deg, #F8F9FA 0%, #EFF2FF 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.05) 0%, rgba(123, 97, 255, 0.05) 100%);
+            clip-path: polygon(100% 0, 100% 100%, 0 100%, 25% 0);
+            z-index: 0;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h2 {
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+            line-height: 1.1;
+        }
+
+        .hero-text h2 span {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-text h2 span::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: var(--gradient-primary);
+            opacity: 0.2;
+            border-radius: 3px;
+            z-index: -1;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 30px;
+            font-weight: 500;
+            line-height: 1.7;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        /* SVG para botões */
+        .btn-icon {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 30px;
+            padding-top: 25px;
+            border-top: 2px solid var(--gray-light);
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+            flex: 1;
+            min-width: 100px;
+        }
+
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: 900;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 5px;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Container da Foto */
+        .hero-image {
+            position: relative;
+        }
+
+        .photo-container {
+            width: 100%;
+            height: 500px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-xl);
+            transform: perspective(1000px) rotateY(-10deg);
+            transition: var(--transition);
+            overflow: hidden;
+            position: relative;
+            border: 6px solid white;
+        }
+
+        .photo-container:hover {
+            transform: perspective(1000px) rotateY(0deg) scale(1.02);
+        }
+
+        /* Foto profissional do técnico */
+        #technician-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(1.05) contrast(1.1);
+            transition: var(--transition);
+        }
+
+        .photo-container:hover #technician-photo {
+            transform: scale(1.05);
+        }
+
+        .photo-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            padding: 30px;
+            color: white;
+        }
+
+        .technician-info h3 {
+            font-size: 1.6rem;
+            color: white;
+            margin-bottom: 8px;
+        }
+
+        .technician-info p {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+
+        .tech-badges {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tech-badge {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        /* SVG para badges */
+        .badge-icon {
+            width: 14px;
+            height: 14px;
+            fill: white;
+        }
+
+        .floating-badges {
+            position: absolute;
+            top: 20px;
+            right: -15px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 2;
+        }
+
+        .floating-badge {
+            background: var(--gradient-accent);
+            color: white;
+            padding: 15px 20px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: float 4s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+            min-width: 180px;
+        }
+
+        .floating-badge:nth-child(2) {
+            animation-delay: 1s;
+            background: var(--gradient-success);
+        }
+
+        .floating-badge:nth-child(3) {
+            animation-delay: 2s;
+            background: var(--gradient-data);
+        }
+
+        /* SVG para floating badges */
+        .floating-icon {
+            width: 30px;
+            height: 30px;
+            fill: white;
+        }
+
+        .badge-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .badge-value {
+            font-size: 1.5rem;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .badge-label {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+
+        /* Services Section */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 5px;
+            background: var(--gradient-primary);
+            border-radius: 3px;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 25px auto 0;
+            font-weight: 500;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 40px 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            border: 1px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-primary);
+        }
+
+        .service-card.data-recovery::before {
+            background: var(--gradient-data);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary);
+        }
+
+        .service-card.data-recovery:hover {
+            border-color: #8A2BE2;
+        }
+
+        .service-icon {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.1) 0%, rgba(123, 97, 255, 0.1) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: var(--primary);
+            font-size: 2.2rem;
+            position: relative;
+        }
+
+        .service-icon.data-recovery {
+            background: linear-gradient(135deg, rgba(138, 43, 226, 0.1) 0%, rgba(65, 105, 225, 0.1) 100%);
+            color: #8A2BE2;
+        }
+
+        /* SVG para ícones de serviço */
+        .service-svg {
+            width: 40px;
+            height: 40px;
+            fill: currentColor;
+        }
+
+        .service-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: var(--gray);
+            margin-bottom: 25px;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .service-price {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 25px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .service-card.data-recovery .service-price {
+            color: #8A2BE2;
+        }
+
+        .service-price::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gradient-primary);
+            opacity: 0.2;
+            border-radius: 2px;
+        }
+
+        .service-card.data-recovery .service-price::after {
+            background: var(--gradient-data);
+        }
+
+        /* About/Features Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            border: 1px solid var(--gray-light);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.1) 0%, rgba(123, 97, 255, 0.1) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--primary);
+            font-size: 1.8rem;
+        }
+
+        /* SVG para feature icons */
+        .feature-svg {
+            width: 35px;
+            height: 35px;
+            fill: currentColor;
+        }
+
+        .feature-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            color: var(--gray);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* Data Recovery Special Section */
+        .data-recovery-special {
+            background: linear-gradient(135deg, #F9F7FF 0%, #F0EBFF 100%);
+            border-radius: var(--radius);
+            padding: 60px;
+            margin: 60px 0;
+            position: relative;
+            overflow: hidden;
+            border-left: 8px solid #8A2BE2;
+        }
+
+        .data-recovery-special::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: var(--gradient-data);
+            opacity: 0.05;
+            border-radius: 50%;
+            transform: translate(100px, -100px);
+        }
+
+        .data-recovery-special::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 200px;
+            height: 200px;
+            background: var(--gradient-data);
+            opacity: 0.05;
+            border-radius: 50%;
+            transform: translate(-100px, 100px);
+        }
+
+        .data-recovery-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .data-recovery-content h2 {
+            font-size: 2.2rem;
+            color: #8A2BE2;
+            margin-bottom: 20px;
+        }
+
+        .data-recovery-content h3 {
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin-bottom: 25px;
+        }
+
+        .data-recovery-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .data-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .data-feature-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(138, 43, 226, 0.1) 0%, rgba(65, 105, 225, 0.1) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #8A2BE2;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        /* SVG para data features */
+        .data-feature-svg {
+            width: 25px;
+            height: 25px;
+            fill: currentColor;
+        }
+
+        .data-feature-text h4 {
+            font-size: 1.1rem;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .data-feature-text p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            background: linear-gradient(135deg, #F8F9FA 0%, #EFF2FF 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 6rem;
+            color: var(--primary);
+            opacity: 0.05;
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .rating {
+            color: #FFAA00;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        /* SVG para estrelas */
+        .star-icon {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        .testimonial-content {
+            font-size: 1rem;
+            color: var(--dark);
+            margin-bottom: 25px;
+            font-style: italic;
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding-top: 20px;
+            border-top: 2px solid var(--gray-light);
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid var(--gray-light);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            flex-shrink: 0;
+        }
+
+        .author-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .author-info h4 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
+            color: var(--gray);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--gradient-dark);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.1) 0%, rgba(123, 97, 255, 0.1) 100%);
+            clip-path: polygon(100% 0, 100% 100%, 0 100%, 25% 0);
+        }
+
+        .contact .section-title h2 {
+            color: white;
+        }
+
+        .contact .section-title p {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        /* SVG para contact icons */
+        .contact-svg {
+            width: 28px;
+            height: 28px;
+            fill: white;
+        }
+
+        .contact-text h3 {
+            color: white;
+            margin-bottom: 8px;
+            font-size: 1.3rem;
+        }
+
+        .contact-text p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: white;
+            transition: var(--transition);
+        }
+
+        /* SVG para social icons */
+        .social-svg {
+            width: 22px;
+            height: 22px;
+            fill: white;
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            transform: translateY(-5px) scale(1.1);
+        }
+
+        .contact-form {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: var(--radius);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 16px 20px;
+            border-radius: var(--radius-xs);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            font-size: 1rem;
+            transition: var(--transition);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 0 4px rgba(0, 102, 255, 0.2);
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        textarea.form-control {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        select.form-control {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23ffffff' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 20px center;
+            background-size: 16px;
+            padding-right: 50px;
+        }
+
+        /* Checkbox para atendimento em domicílio */
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-xs);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+
+        .checkbox-group:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--primary);
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 24px;
+            height: 24px;
+            margin-top: 4px;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .checkbox-group label {
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 8px;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .checkbox-group .checkbox-description {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            font-weight: normal;
+            margin-top: 5px;
+            line-height: 1.5;
+        }
+
+        /* Footer */
+        .footer {
+            background: #0F1219;
+            color: white;
+            padding: 80px 0 40px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            color: white;
+            position: relative;
+            padding-bottom: 12px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            transition: var(--transition);
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* SVG para footer links */
+        .footer-link-icon {
+            width: 10px;
+            height: 10px;
+            fill: var(--primary);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            padding-left: 8px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+
+        /* ==================== */
+        /* RESPONSIVIDADE TOTAL */
+        /* ==================== */
+
+        /* Tablet Pequeno (768px) */
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: block;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                width: 80%;
+                max-width: 300px;
+                height: 100vh;
+                flex-direction: column;
+                background: white;
+                padding: 100px 40px 40px;
+                box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+                transition: var(--transition);
+                gap: 25px;
+                justify-content: flex-start;
+                z-index: 999;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-link {
+                font-size: 1.2rem;
+                padding: 12px 0;
+                width: 100%;
+            }
+
+            .header-actions .btn {
+                display: none;
+            }
+
+            .phone-number {
+                font-size: 0.9rem;
+            }
+
+            .hero {
+                padding: 140px 0 60px;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 50px;
+            }
+
+            .hero-text h2 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-text p {
+                font-size: 1.1rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-stats {
+                justify-content: center;
+                gap: 25px;
+            }
+
+            .photo-container {
+                height: 400px;
+                transform: perspective(1000px) rotateY(0deg);
+                max-width: 500px;
+                margin: 0 auto;
+            }
+            
+            .floating-badges {
+                position: relative;
+                top: 0;
+                right: 0;
+                flex-direction: row;
+                justify-content: center;
+                margin-top: 30px;
+            }
+            
+            .floating-badge {
+                min-width: auto;
+                padding: 12px 16px;
+                flex: 1;
+                max-width: 200px;
+            }
+            
+            .section {
+                padding: 70px 0;
+            }
+
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title p {
+                font-size: 1rem;
+            }
+            
+            .data-recovery-special {
+                padding: 30px;
+                margin: 30px 0;
+            }
+            
+            .data-recovery-content h2 {
+                font-size: 1.8rem;
+            }
+            
+            .data-recovery-content h3 {
+                font-size: 1.3rem;
+            }
+            
+            .data-recovery-features {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+            
+            .contact-form {
+                padding: 30px;
+            }
+            
+            .footer {
+                padding: 60px 0 30px;
+            }
+            
+            .whatsapp-float {
+                width: 65px;
+                height: 65px;
+                bottom: 25px;
+                right: 25px;
+            }
+            
+            .whatsapp-svg {
+                width: 30px;
+                height: 30px;
+            }
+
+            .phone-float {
+                width: 55px;
+                height: 55px;
+                bottom: 95px;
+                right: 25px;
+            }
+        }
+
+        /* Mobile Grande (576px - 768px) */
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .logo-text h1 {
+                font-size: 1.4rem;
+            }
+            
+            .logo-symbol {
+                width: 45px;
+                height: 45px;
+            }
+            
+            .logo-icon {
+                width: 24px;
+                height: 24px;
+            }
+            
+            .hero {
+                padding: 130px 0 50px;
+            }
+            
+            .hero-text h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-text p {
+                font-size: 1rem;
+                margin-bottom: 25px;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                padding: 14px 28px;
+            }
+            
+            .hero-stats {
+                gap: 20px;
+            }
+            
+            .stat-item {
+                min-width: 80px;
+            }
+            
+            .stat-value {
+                font-size: 1.8rem;
+            }
+            
+            .stat-label {
+                font-size: 0.8rem;
+            }
+            
+            .photo-container {
+                height: 350px;
+            }
+            
+            .photo-overlay {
+                padding: 20px;
+            }
+            
+            .technician-info h3 {
+                font-size: 1.4rem;
+            }
+            
+            .technician-info p {
+                font-size: 0.9rem;
+            }
+            
+            .tech-badge {
+                padding: 5px 10px;
+                font-size: 0.75rem;
+            }
+            
+            .floating-badges {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+                margin-top: 20px;
+            }
+            
+            .floating-badge {
+                width: 100%;
+                max-width: 280px;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+            
+            .section-title {
+                margin-bottom: 40px;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .section-title p {
+                font-size: 0.95rem;
+                margin-top: 15px;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .service-card {
+                padding: 30px 25px;
+            }
+            
+            .service-icon {
+                width: 80px;
+                height: 80px;
+                margin-bottom: 20px;
+            }
+            
+            .service-svg {
+                width: 35px;
+                height: 35px;
+            }
+            
+            .service-card h3 {
+                font-size: 1.4rem;
+            }
+            
+            .service-card p {
+                font-size: 0.95rem;
+                margin-bottom: 20px;
+            }
+            
+            .service-price {
+                font-size: 1.8rem;
+                margin-bottom: 20px;
+            }
+            
+            .data-recovery-special {
+                padding: 25px 20px;
+                margin: 25px 0;
+                border-left: 5px solid #8A2BE2;
+            }
+            
+            .data-recovery-content h2 {
+                font-size: 1.6rem;
+            }
+            
+            .data-recovery-content h3 {
+                font-size: 1.2rem;
+            }
+            
+            .data-feature {
+                gap: 12px;
+            }
+            
+            .data-feature-icon {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .data-feature-svg {
+                width: 20px;
+                height: 20px;
+            }
+            
+            .data-feature-text h4 {
+                font-size: 1rem;
+            }
+            
+            .data-feature-text p {
+                font-size: 0.85rem;
+            }
+            
+            .features-grid {
+                gap: 15px;
+            }
+            
+            .feature-card {
+                padding: 25px 20px;
+            }
+            
+            .feature-icon {
+                width: 70px;
+                height: 70px;
+                margin-bottom: 15px;
+            }
+            
+            .feature-svg {
+                width: 30px;
+                height: 30px;
+            }
+            
+            .feature-card h3 {
+                font-size: 1.3rem;
+            }
+            
+            .feature-card p {
+                font-size: 0.9rem;
+            }
+            
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .testimonial-card {
+                padding: 25px;
+            }
+            
+            .testimonial-content {
+                font-size: 0.95rem;
+                margin-bottom: 20px;
+            }
+            
+            .author-avatar {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .author-info h4 {
+                font-size: 1.1rem;
+            }
+            
+            .contact-item {
+                gap: 15px;
+            }
+            
+            .contact-icon {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .contact-svg {
+                width: 24px;
+                height: 24px;
+            }
+            
+            .contact-text h3 {
+                font-size: 1.2rem;
+            }
+            
+            .contact-text p {
+                font-size: 0.95rem;
+            }
+            
+            .social-link {
+                width: 45px;
+                height: 45px;
+            }
+            
+            .social-svg {
+                width: 20px;
+                height: 20px;
+            }
+            
+            .contact-form {
+                padding: 25px 20px;
+            }
+            
+            .form-group {
+                margin-bottom: 20px;
+            }
+            
+            .form-control {
+                padding: 14px 16px;
+                font-size: 0.95rem;
+            }
+            
+            .checkbox-group {
+                padding: 12px;
+                gap: 12px;
+            }
+            
+            .checkbox-group input[type="checkbox"] {
+                width: 20px;
+                height: 20px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .footer-column h3 {
+                font-size: 1.3rem;
+                margin-bottom: 20px;
+            }
+            
+            .footer-links a {
+                font-size: 0.95rem;
+            }
+            
+            .copyright {
+                padding-top: 30px;
+                font-size: 0.85rem;
+            }
+            
+            .whatsapp-float {
+                width: 60px;
+                height: 60px;
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .whatsapp-svg {
+                width: 28px;
+                height: 28px;
+            }
+
+            .phone-float {
+                width: 50px;
+                height: 50px;
+                bottom: 85px;
+                right: 20px;
+            }
+        }
+
+        /* Mobile Pequeno (até 400px) */
+        @media (max-width: 400px) {
+            .logo-text h1 {
+                font-size: 1.2rem;
+            }
+            
+            .logo-text p {
+                font-size: 0.65rem;
+            }
+            
+            .logo-symbol {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .logo-icon {
+                width: 20px;
+                height: 20px;
+            }
+            
+            .hero-text h2 {
+                font-size: 1.9rem;
+            }
+            
+            .photo-container {
+                height: 300px;
+            }
+            
+            .technician-info h3 {
+                font-size: 1.2rem;
+            }
+            
+            .tech-badges {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .service-icon {
+                width: 70px;
+                height: 70px;
+            }
+            
+            .service-svg {
+                width: 30px;
+                height: 30px;
+            }
+            
+            .service-card h3 {
+                font-size: 1.3rem;
+            }
+            
+            .data-recovery-content h2 {
+                font-size: 1.4rem;
+            }
+            
+            .data-recovery-content h3 {
+                font-size: 1.1rem;
+            }
+            
+            .feature-icon {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .feature-svg {
+                width: 25px;
+                height: 25px;
+            }
+            
+            .feature-card h3 {
+                font-size: 1.2rem;
+            }
+            
+            .testimonial-author {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .contact-item {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+            
+            .btn {
+                padding: 12px 24px;
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-symbol">
+                        <svg class="logo-icon" viewBox="0 0 24 24">
+                            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/>
+                        </svg>
+                    </div>
+                    <div class="logo-text">
+                        <h1>ELETRÔNICA DIGITAL</h1>
+                        <p>TECNOLOGIA & REPAROS</p>
+                    </div>
+                </div>
+
+                <button class="mobile-toggle" id="mobile-toggle">
+                    <svg class="menu-icon" viewBox="0 0 24 24">
+                        <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+                    </svg>
+                </button>
+
+                <nav class="nav-menu" id="nav-menu">
+                    <a href="#home" class="nav-link">Home</a>
+                    <a href="#services" class="nav-link">Serviços</a>
+                    <a href="#about" class="nav-link">Diferenciais</a>
+                    <a href="#testimonials" class="nav-link">Avaliações</a>
+                    <a href="#contact" class="nav-link">Contato</a>
+                </nav>
+
+                <div class="header-actions">
+                    <a href="https://wa.me/555591986456752" target="_blank" class="phone-number">
+                        <svg class="phone-icon" viewBox="0 0 24 24">
+                            <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                        </svg>
+                        <span>(55) 91 98645-6752</span>
+                    </a>
+                    <a href="https://wa.me/555591986456752" target="_blank" class="btn btn-whatsapp">
+                        <svg class="btn-icon" viewBox="0 0 24 24">
+                            <path d="M16.75 13.96c.25.13.41.2.46.3.06.11.04.61-.21 1.18-.2.56-1.24 1.1-1.7 1.12-.46.02-.47.36-2.96-.73-2.49-1.09-3.99-3.75-4.11-3.92-.12-.17-.96-1.38-.92-2.61.05-1.22.69-1.8.95-2.04.24-.26.51-.29.68-.26h.47c.15 0 .36-.06.55.45l.69 1.87c.06.13.1.28.01.44l-.27.41-.39.42c-.12.12-.26.25-.12.5.12.26.62 1.09 1.32 1.78.91.88 1.71 1.17 1.95 1.3.24.14.39.12.54-.04l.81-.94c.19-.25.35-.19.58-.11l1.67.88M12 2a10 10 0 0 1 10 10 10 10 0 0 1-10 10c-1.97 0-3.8-.57-5.35-1.55L2 22l1.55-4.65A9.969 9.969 0 0 1 2 12 10 10 0 0 1 12 2m0 2a8 8 0 0 0-8 8c0 1.72.54 3.31 1.46 4.61L4.5 19.5l2.89-.96A7.95 7.95 0 0 0 12 20a8 8 0 0 0 8-8 8 8 0 0 0-8-8z"/>
+                        </svg>
+                        WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h2>Conserto <span>Rápido</span> com Garantia de <span>90 Dias</span></h2>
+                    <p>Especialistas em conserto de dispositivos eletrônicos e <strong>recuperação de dados</strong>. Atendimento rápido, orçamento grátis, garantia estendida e <strong>serviço em domicílio</strong>!</p>
+                    
+                    <div class="hero-buttons">
+                        <a href="#contact" class="btn btn-primary">
+                            <svg class="btn-icon" viewBox="0 0 24 24">
+                                <path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                            </svg>
+                            Agendar Serviço
+                        </a>
+                        <a href="https://wa.me/555591986456752" target="_blank" class="btn btn-whatsapp">
+                            <svg class="btn-icon" viewBox="0 0 24 24">
+                                <path d="M16.75 13.96c.25.13.41.2.46.3.06.11.04.61-.21 1.18-.2.56-1.24 1.1-1.7 1.12-.46.02-.47.36-2.96-.73-2.49-1.09-3.99-3.75-4.11-3.92-.12-.17-.96-1.38-.92-2.61.05-1.22.69-1.8.95-2.04.24-.26.51-.29.68-.26h.47c.15 0 .36-.06.55.45l.69 1.87c.06.13.1.28.01.44l-.27.41-.39.42c-.12.12-.26.25-.12.5.12.26.62 1.09 1.32 1.78.91.88 1.71 1.17 1.95 1.3.24.14.39.12.54-.04l.81-.94c.19-.25.35-.19.58-.11l1.67.88M12 2a10 10 0 0 1 10 10 10 10 0 0 1-10 10c-1.97 0-3.8-.57-5.35-1.55L2 22l1.55-4.65A9.969 9.969 0 0 1 2 12 10 10 0 0 1 12 2m0 2a8 8 0 0 0-8 8c0 1.72.54 3.31 1.46 4.61L4.5 19.5l2.89-.96A7.95 7.95 0 0 0 12 20a8 8 0 0 0 8-8 8 8 0 0 0-8-8z"/>
+                            </svg>
+                            Falar no WhatsApp
+                        </a>
+                    </div>
+
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">+5K</div>
+                            <div class="stat-label">Clientes</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">99%</div>
+                            <div class="stat-label">Satisfação</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">24h</div>
+                            <div class="stat-label">Atendimento</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-image">
+                    <div class="photo-container">
+                        <!-- Foto do técnico MIGUEL ARLON -->
+                        <img id="technician-photo" src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Técnico Especializado Miguel Arlon">
+                        
+                        <div class="photo-overlay">
+                            <div class="technician-info">
+                                <h3>MIGUEL ARLON</h3>
+                                <p>Técnico Certificado com 12+ anos de experiência</p>
+                                <div class="tech-badges">
+                                    <span class="tech-badge">
+                                        <svg class="badge-icon" viewBox="0 0 24 24">
+                                            <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/>
+                                        </svg>
+                                        Certificado
+                                    </span>
+                                    <span class="tech-badge">
+                                        <svg class="badge-icon" viewBox="0 0 24 24">
+                                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                                        </svg>
+                                        Especialista
+                                    </span>
+                                    <span class="tech-badge">
+                                        <svg class="badge-icon" viewBox="0 0 24 24">
+                                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                                        </svg>
+                                        Premium
+                                    </span>
+                                    <span class="tech-badge">
+                                        <svg class="badge-icon" viewBox="0 0 24 24">
+                                            <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                                        </svg>
+                                        Atendimento em Casa
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="floating-badges">
+                        <div class="floating-badge">
+                            <svg class="floating-icon" viewBox="0 0 24 24">
+                                <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/>
+                            </svg>
+                            <div class="badge-text">
+                                <div class="badge-value">90 Dias</div>
+                                <div class="badge-label">Garantia</div>
+                            </div>
+                        </div>
+                        <div class="floating-badge">
+                            <svg class="floating-icon" viewBox="0 0 24 24">
+                                <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                            </svg>
+                            <div class="badge-text">
+                                <div class="badge-value">24h</div>
+                                <div class="badge-label">Atendimento</div>
+                            </div>
+                        </div>
+                        <div class="floating-badge">
+                            <svg class="floating-icon" viewBox="0 0 24 24">
+                                <path d="M18 4H6C3.79 4 2 5.79 2 8v8c0 2.21 1.79 4 4 4h12c2.21 0 4-1.79 4-4V8c0-2.21-1.79-4-4-4zm-1.86 9.77l-4 2.12c-.41.22-.91-.12-.91-.58v-4.24c0-.46.5-.8.91-.58l4 2.12c.31.16.31.57 0 .73z"/>
+                            </svg>
+                            <div class="badge-text">
+                                <div class="badge-value">Recuperação</div>
+                                <div class="badge-label">de Dados</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nossos Serviços Premium</h2>
+                <p>Soluções completas para todos os tipos de dispositivos eletrônicos e recuperação de dados</p>
+            </div>
+
+            <div class="services-grid">
+                <!-- Recuperação de Dados -->
+                <div class="service-card data-recovery">
+                    <div class="service-icon data-recovery">
+                        <svg class="service-svg" viewBox="0 0 24 24">
+                            <path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H8V4h12v12z"/>
+                        </svg>
+                    </div>
+                    <h3>Recuperação de Dados</h3>
+                    <p>Recuperamos seus dados perdidos de HDs, SSDs, pen drives, cartões de memória e smartphones. Mesmo após formatação, exclusão acidental ou danos físicos.</p>
+                    <div class="service-price">R$ 250+</div>
+                    <a href="https://wa.me/555591986456752?text=Olá! Gostaria de um orçamento para recuperação de dados" target="_blank" class="btn btn-data">Solicitar Orçamento</a>
+                </div>
+
+                <!-- Televisões -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg class="service-svg" viewBox="0 0 24 24">
+                            <path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 1.99-.9 1.99-2L23 5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z"/>
+                        </svg>
+                    </div>
+                    <h3>Conserto de Televisões</h3>
+                    <p>Reparo especializado em TVs LED, LCD, Plasma e Smart TVs. Consertamos problemas de tela, placa-mãe, fonte, entrada HDMI, som e sistema operacional.</p>
+                    <div class="service-price">R$ 180+</div>
+                    <a href="https://wa.me/555591986456752?text=Olá! Gostaria de um orçamento para conserto de televisão" target="_blank" class="btn btn-outline">Solicitar Orçamento</a>
+                </div>
+
+                <!-- Celulares -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg class="service-svg" viewBox="0 0 24 24">
+                            <path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/>
+                        </svg>
+                    </div>
+                    <h3>Celulares & Smartphones</h3>
+                    <p>Reparo completo de celulares: tela, bateria, conector, placa-mãe, sistema operacional e muito mais.</p>
+                    <div class="service-price">R$ 99+</div>
+                    <a href="https://wa.me/555591986456752?text=Olá! Gostaria de um orçamento para conserto de celular" target="_blank" class="btn btn-outline">Solicitar Orçamento</a>
+                </div>
+
+                <!-- Notebooks -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg class="service-svg" viewBox="0 0 24 24">
+                            <path d="M20 18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/>
+                        </svg>
+                    </div>
+                    <h3>Notebooks & Ultrabooks</h3>
+                    <p>Reparo especializado em notebooks: hardware, tela, teclado, sistema operacional, upgrades e manutenção preventiva.</p>
+                    <div class="service-price">R$ 149+</div>
+                    <a href="https://wa.me/555591986456752?text=Olá! Gostaria de um orçamento para conserto de notebook" target="_blank" class="btn btn-outline">Solicitar Orçamento</a>
+                </div>
+
+                <!-- Computadores -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg class="service-svg" viewBox="0 0 24 24">
+                            <path d="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/>
+                        </svg>
+                    </div>
+                    <h3>Computadores & Workstations</h3>
+                    <p>Montagem, manutenção, upgrades, formatação, limpeza e otimização de desktops para uso doméstico e profissional.</p>
+                    <div class="service-price">R$ 79+</div>
+                    <a href="https://wa.me/555591986456752?text=Olá! Gostaria de um orçamento para manutenção de computador" target="_blank" class="btn btn-outline">Solicitar Orçamento</a>
+                </div>
+
+                <!-- Tablets -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg class="service-svg" viewBox="0 0 24 24">
+                            <path d="M21 4H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-2 14H5V6h14v12z"/>
+                        </svg>
+                    </div>
+                    <h3>Tablets & iPads</h3>
+                    <p>Reparo especializado em tablets: tela, bateria, conector, sistema operacional e problemas de funcionamento.</p>
+                    <div class="service-price">R$ 119+</div>
+                    <a href="https://wa.me/555591986456752?text=Olá! Gostaria de um orçamento para conserto de tablet" target="_blank" class="btn btn-outline">Solicitar Orçamento</a>
+                </div>
+
+                <!-- Balanças -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg class="service-svg" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm4.17-5.24l-1.1-1.1c.71-1.33.53-3.01-.59-4.13C13.79 8.84 12.9 8.5 12 8.5s-1.79.34-2.48 1.03c-1.12 1.12-1.3 2.8-.59 4.13l-1.1 1.1c-.91.91-1.28 2.26-.82 3.51.18.51.51.96.96 1.29.45.33 1.01.52 1.59.52h6c.58 0 1.14-.19 1.59-.52.45-.33.78-.78.96-1.29.46-1.25.09-2.6-.82-3.51z"/>
+                        </svg>
+                    </div>
+                    <h3>Balanças</h3>
+                    <p>Reparo especializado em qualquer modelo. Sua balança está com defeito? Traga na Eletrônica Digital e solucionaremos o seu problema.</p>
+                    <div class="service-price">R$ 170+</div>
+                    <a href="https://wa.me/555591986456752?text=Olá! Gostaria de um orçamento para conserto de balança" target="_blank" class="btn btn-outline">Solicitar Orçamento</a>
+                </div>
+
+                <!-- Caixas de Som -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg class="service-svg" viewBox="0 0 24 24">
+                            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                        </svg>
+                    </div>
+                    <h3>Caixas de Som</h3>
+                    <p>Reparo especializado em caixas de som: JBL, LG, Xiaomi, Sony, Samsung e outras marcas. Consertamos amplificadores, alto-falantes e conexões.</p>
+                    <div class="service-price">R$ 129+</div>
+                    <a href="https://wa.me/555591986456752?text=Olá! Gostaria de um orçamento para conserto de caixa de som" target="_blank" class="btn btn-outline">Solicitar Orçamento</a>
+                </div>
+
+                <!-- Antenas Wi-Fi -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg class="service-svg" viewBox="0 0 24 24">
+                            <path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/>
+                        </svg>
+                    </div>
+                    <h3>Antenas Wi-Fi</h3>
+                    <p>Reparo e instalação de antenas Wi-Fi para melhorar o sinal da sua internet. Solucionamos problemas de conexão e ampliamos o alcance.</p>
+                    <div class="service-price">R$ 89+</div>
+                    <a href="https://wa.me/555591986456752?text=Olá! Gostaria de um orçamento para reparo de antena Wi-Fi" target="_blank" class="btn btn-outline">Solicitar Orçamento</a>
+                </div>
+
+                <!-- Video Games -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg class="service-svg" viewBox="0 0 24 24">
+                            <path d="M15 7.5V2H9v5.5l3 3 3-3zM7.5 9H2v6h5.5l3-3-3-3zM9 16.5V22h6v-5.5l-3-3-3 3zM16.5 9l-3 3 3 3H22V9h-5.5z"/>
+                        </svg>
+                    </div>
+                    <h3>Video Games & Consoles</h3>
+                    <p>Reparo especializado em PlayStation, Xbox, Nintendo Switch e todas as marcas de consoles. Consertamos problemas de leitura, superaquecimento, controle, HDMI e muito mais.</p>
+                    <div class="service-price">R$ 159+</div>
+                    <a href="https://wa.me/555591986456752?text=Olá! Gostaria de um orçamento para conserto de video game" target="_blank" class="btn btn-outline">Solicitar Orçamento</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Data Recovery Special Section -->
+    <div class="container">
+        <div class="data-recovery-special">
+            <div class="data-recovery-content">
+                <h2>Recuperação de Dados Especializada</h2>
+                <h3>Salvamos seus arquivos importantes de qualquer situação!</h3>
+                
+                <div class="data-recovery-features">
+                    <div class="data-feature">
+                        <div class="data-feature-icon">
+                            <svg class="data-feature-svg" viewBox="0 0 24 24">
+                                <path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H8V4h12v12z"/>
+                            </svg>
+                        </div>
+                        <div class="data-feature-text">
+                            <h4>HDs e SSDs</h4>
+                            <p>Recuperamos dados de discos rígidos danificados, corrompidos ou com setores defeituosos.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="data-feature">
+                        <div class="data-feature-icon">
+                            <svg class="data-feature-svg" viewBox="0 0 24 24">
+                                <path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/>
+                            </svg>
+                        </div>
+                        <div class="data-feature-text">
+                            <h4>Celulares e Tablets</h4>
+                            <p>Fotos, vídeos e contatos perdidos após quedas, água ou problemas no sistema.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="data-feature">
+                        <div class="data-feature-icon">
+                            <svg class="data-feature-svg" viewBox="0 0 24 24">
+                                <path d="M18 15v3H6v-3H4v3c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-3h-2zM7 9l1.41 1.41L11 7.83V16h2V7.83l2.59 2.58L17 9l-5-5-5 5z"/>
+                            </svg>
+                        </div>
+                        <div class="data-feature-text">
+                            <h4>Pen Drives e Cartões</h4>
+                            <p>Arquivos excluídos acidentalmente ou corrompidos em dispositivos de armazenamento.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="data-feature">
+                        <div class="data-feature-icon">
+                            <svg class="data-feature-svg" viewBox="0 0 24 24">
+                                <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/>
+                            </svg>
+                        </div>
+                        <div class="data-feature-text">
+                            <h4>Casos Complexos</h4>
+                            <p>Formatação acidental, ataques de vírus, falhas no sistema operacional e mais.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 30px;">
+                    <a href="https://wa.me/555591986456752?text=Olá! Tenho um problema de recuperação de dados e preciso de ajuda urgente!" target="_blank" class="btn btn-data" style="padding: 18px 40px; font-size: 1.1rem;">
+                        <svg class="btn-icon" viewBox="0 0 24 24" style="width: 20px; height: 20px;">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+                        </svg>
+                        Recuperação Urgente
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About/Diferenciais Section -->
+    <section class="section about" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>Por que Escolher a ELETRÔNICA DIGITAL?</h2>
+                <p>Conheça os diferenciais que nos tornam a melhor escolha para seus reparos e recuperação de dados</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg class="feature-svg" viewBox="0 0 24 24">
+                            <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/>
+                        </svg>
+                    </div>
+                    <h3>Garantia de 90 Dias</h3>
+                    <p>Todos os nossos serviços possuem garantia estendida de 90 dias contra defeitos de mão de obra.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg class="feature-svg" viewBox="0 0 24 24">
+                            <path d="M7 7l4-4 4 4h-3v8h-2V7H7zm10 10l-4 4-4-4h3V9h2v8h3z"/>
+                        </svg>
+                    </div>
+                    <h3>Serviço Rápido</h3>
+                    <p>Reparo expresso em até 24 horas para a maioria dos problemas. Prioridade em casos de emergência.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg class="feature-svg" viewBox="0 0 24 24">
+                            <path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2 3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/>
+                        </svg>
+                    </div>
+                    <h3>Peças Originais</h3>
+                    <p>Trabalhamos apenas com peças de qualidade premium, originais ou de alta performance.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg class="feature-svg" viewBox="0 0 24 24">
+                            <path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H8V4h12v12z"/>
+                        </svg>
+                    </div>
+                    <h3>Recuperação Segura</h3>
+                    <p>Ambiente controlado e técnicas avançadas para recuperar seus dados com máxima segurança.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>O Que Nossos Clientes Dizem</h2>
+                <p>Avaliações reais de quem já confiou em nossos serviços</p>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="rating">
+                        <svg class="star-icon" viewBox="0 0 24 24">
+                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                        </svg>
+                        <svg class="star-icon" viewBox="0 0 24 24">
+                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                        </svg>
+                        <svg class="star-icon" viewBox="0 0 24 24">
+                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                        </svg>
+                        <svg class="star-icon" viewBox="0 0 24 24">
+                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                        </svg>
+                        <svg class="star-icon" viewBox="0 0 24 24">
+                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                        </svg>
+                    </div>
+                    <div class="testimonial-content">
+                        "Perdi todos os arquivos do meu trabalho quando o HD queimou. Pensei que tinha perdido tudo, mas a ELETRÔNICA DIGITAL recuperou 100% dos meus dados! Serviço profissional e confiável. Recomendo!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Roberto Silva">
+                        </div>
+                        <div class="author-info">
+                            <h4>Roberto Silva</h4>
+                            <p>Arquiteto - Recuperação de Dados</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="rating">
+                        <svg class="star-icon" viewBox="0 0 24 24">
+                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                        </svg>
+                        <svg class="star-icon" viewBox="0 0 24 24">
+                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                        </svg>
+                        <svg class="star-icon" viewBox="0 0 24 24">
+                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                        </svg>
+                        <svg class="star-icon" viewBox="0 0 24 24">
+                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                        </svg>
+                        <svg class="star-icon" viewBox="0 0 24 24">
+                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                        </svg>
+                    </div>
+                    <div class="testimonial-content">
+                        "Levei meu iPhone com a tela quebrada e em menos de 2 horas estava pronto. Serviço super rápido, preço justo e atendimento excelente. O técnico Miguel foi muito atencioso e explicou todo o processo. Recomendo a ELETRÔNICA DIGITAL!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="Maria Santos">
+                        </div>
+                        <div class="author-info">
+                            <h4>Maria Santos</h4>
+                            <p>Cliente desde 2021</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="rating">
+                        <svg class="star-icon" viewBox="0 0 24 24">
+                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                        </svg>
+                        <svg class="star-icon" viewBox="0 0 24 24">
+                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                        </svg>
+                        <svg class="star-icon" viewBox="0 0 24 24">
+                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                        </svg>
+                        <svg class="star-icon" viewBox="0 0 24 24">
+                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                        </svg>
+                        <svg class="star-icon" viewBox="0 0 24 24">
+                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                        </svg>
+                    </div>
+                    <div class="testimonial-content">
+                        "Formatei meu notebook por acidente e perdi todos os documentos da faculdade. A ELETRÔNICA DIGITAL recuperou TUDO! Fiquei impressionado com a eficiência e o cuidado com meus dados. Voltarei sempre que precisar!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Ana Paula">
+                        </div>
+                        <div class="author-info">
+                            <h4>Carolina Mendes</h4>
+                            <p>Estudante Universitária</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Entre em Contato</h2>
+                <p>Estamos prontos para resolver seu problema técnico ou recuperar seus dados</p>
+            </div>
+
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg class="contact-svg" viewBox="0 0 24 24">
+                                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                            </svg>
+                        </div>
+                        <div class="contact-text">
+                            <h3>Nosso Endereço</h3>
+                            <p>Rua Lourenço Borges, 3211 - Cidade Nova 2<br>Bréves Pará - CEP: 68800-000</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <a href="https://wa.me/555591986456752" target="_blank" style="text-decoration: none; color: inherit;">
+                            <div class="contact-icon">
+                                <svg class="contact-svg" viewBox="0 0 24 24">
+                                    <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                                </svg>
+                            </div>
+                            <div class="contact-text">
+                                <h3>Telefone/WhatsApp</h3>
+                                <p><strong>(55) 91 98645-6752</strong><br>(55) 3456-7890</p>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg class="contact-svg" viewBox="0 0 24 24">
+                                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                            </svg>
+                        </div>
+                        <div class="contact-text">
+                            <h3>E-mail</h3>
+                            <p>contato@eletronicadigital.com.br<br>suporte@eletronicadigital.com.br</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg class="contact-svg" viewBox="0 0 24 24">
+                                <path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H8V4h12v12z"/>
+                            </svg>
+                        </div>
+                        <div class="contact-text">
+                            <h3>Recuperação de Dados</h3>
+                            <p>Diagnóstico gratuito! Traga seu dispositivo e analisaremos a possibilidade de recuperação.</p>
+                        </div>
+                    </div>
+
+                    <div class="social-links">
+                        <a href="https://facebook.com" target="_blank" class="social-link">
+                            <svg class="social-svg" viewBox="0 0 24 24">
+                                <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/>
+                            </svg>
+                        </a>
+                        <a href="https://instagram.com" target="_blank" class="social-link">
+                            <svg class="social-svg" viewBox="0 0 24 24">
+                                <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4c0 3.2-2.6 5.8-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8C2 4.6 4.6 2 7.8 2zm-.2 2C5.6 4 4 5.6 4 7.6v8.8C4 18.4 5.6 20 7.6 20h8.8c2 0 3.6-1.6 3.6-3.6V7.6C20 5.6 18.4 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7c2.8 0 5 2.2 5 5s-2.2 5-5 5-5-2.2-5-5 2.2-5 5-5zm0 2c-1.7 0-3 1.3-3 3s1.3 3 3 3 3-1.3 3-3-1.3-3-3-3z"/>
+                            </svg>
+                        </a>
+                        <a href="https://wa.me/555591986456752" target="_blank" class="social-link">
+                            <svg class="social-svg" viewBox="0 0 24 24">
+                                <path d="M16.75 13.96c.25.13.41.2.46.3.06.11.04.61-.21 1.18-.2.56-1.24 1.1-1.7 1.12-.46.02-.47.36-2.96-.73-2.49-1.09-3.99-3.75-4.11-3.92-.12-.17-.96-1.38-.92-2.61.05-1.22.69-1.8.95-2.04.24-.26.51-.29.68-.26h.47c.15 0 .36-.06.55.45l.69 1.87c.06.13.1.28.01.44l-.27.41-.39.42c-.12.12-.26.25-.12.5.12.26.62 1.09 1.32 1.78.91.88 1.71 1.17 1.95 1.3.24.14.39.12.54-.04l.81-.94c.19-.25.35-.19.58-.11l1.67.88M12 2a10 10 0 0 1 10 10 10 10 0 0 1-10 10c-1.97 0-3.8-.57-5.35-1.55L2 22l1.55-4.65A9.969 9.969 0 0 1 2 12 10 10 0 0 1 12 2m0 2a8 8 0 0 0-8 8c0 1.72.54 3.31 1.46 4.61L4.5 19.5l2.89-.96A7.95 7.95 0 0 0 12 20a8 8 0 0 0 8-8 8 8 0 0 0-8-8z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Seu Nome *</label>
+                            <input type="text" id="name" class="form-control" placeholder="Digite seu nome" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Telefone *</label>
+                            <input type="tel" id="phone" class="form-control" placeholder="(55) 91 98645-6752" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">E-mail</label>
+                            <input type="email" id="email" class="form-control" placeholder="seuemail@exemplo.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="device">Serviço Necessário *</label>
+                            <select id="device" class="form-control" required>
+                                <option value="" disabled selected>Selecione o serviço</option>
+                                <option value="Recuperação de Dados">Recuperação de Dados</option>
+                                <option value="Televisão">Televisão (TV)</option>
+                                <option value="Celular/Smartphone">Celular/Smartphone</option>
+                                <option value="Notebook">Notebook</option>
+                                <option value="Computador">Computador</option>
+                                <option value="Tablet/iPad">Tablet/iPad</option>
+                                <option value="Balança">Balança</option>
+                                <option value="Caixa de Som">Caixa de Som</option>
+                                <option value="Antena Wi-Fi">Antena Wi-Fi</option>
+                                <option value="Video Game/Console">Video Game/Console</option>
+                                <option value="Outro">Outro serviço</option>
+                            </select>
+                        </div>
+
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="home-service" name="home-service">
+                            <div>
+                                <label for="home-service">Preciso de atendimento em domicílio</label>
+                                <div class="checkbox-description">
+                                    Não consegue trazer o aparelho? Nós vamos até você! Serviço de coleta e entrega disponível.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="address">Endereço para Atendimento (opcional)</label>
+                            <input type="text" id="address" class="form-control" placeholder="Informe seu endereço se precisar de atendimento em domicílio">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="problem">Descreva o Problema *</label>
+                            <textarea id="problem" class="form-control" placeholder="Descreva detalhadamente o problema que está enfrentando..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 18px;">
+                            <svg class="btn-icon" viewBox="0 0 24 24">
+                                <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                            </svg>
+                            Enviar Solicitação
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>ELETRÔNICA DIGITAL</h3>
+                    <p style="color: rgba(255, 255, 255, 0.7); margin-bottom: 25px; font-size: 1.1rem;">
+                        Assistência técnica especializada com qualidade premium e garantia estendida. Recuperação de dados e atendimento em domicílio disponível!
+                    </p>
+                    <ul class="footer-links">
+                        <li>
+                            <a href="#">
+                                <svg class="footer-link-icon" viewBox="0 0 24 24">
+                                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                                </svg>
+                                Orçamento Grátis
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <svg class="footer-link-icon" viewBox="0 0 24 24">
+                                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                                </svg>
+                                Garantia 90 Dias
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <svg class="footer-link-icon" viewBox="0 0 24 24">
+                                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                                </svg>
+                                Atendimento 24h
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <svg class="footer-link-icon" viewBox="0 0 24 24">
+                                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                                </svg>
+                                Recuperação de Dados
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Serviços</h3>
+                    <ul class="footer-links">
+                        <li>
+                            <a href="#services">
+                                <svg class="footer-link-icon" viewBox="0 0 24 24">
+                                    <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                                </svg>
+                                Recuperação de Dados
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#services">
+                                <svg class="footer-link-icon" viewBox="0 0 24 24">
+                                    <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                                </svg>
+                                Conserto de Televisões
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#services">
+                                <svg class="footer-link-icon" viewBox="0 0 24 24">
+                                    <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                                </svg>
+                                Conserto de Celulares
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#services">
+                                <svg class="footer-link-icon" viewBox="0 0 24 24">
+                                    <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                                </svg>
+                                Reparo de Notebooks
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#services">
+                                <svg class="footer-link-icon" viewBox="0 0 24 24">
+                                    <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                                </svg>
+                                Manutenção de Computadores
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#services">
+                                <svg class="footer-link-icon" viewBox="0 0 24 24">
+                                    <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                                </svg>
+                                Reparo de Tablets
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#services">
+                                <svg class="footer-link-icon" viewBox="0 0 24 24">
+                                    <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                                </svg>
+                                Reparo de Balanças
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#services">
+                                <svg class="footer-link-icon" viewBox="0 0 24 24">
+                                    <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                                </svg>
+                                Reparo de Caixas de Som
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#services">
+                                <svg class="footer-link-icon" viewBox="0 0 24 24">
+                                    <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                                </svg>
+                                Reparo de Antenas Wi-Fi
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#services">
+                                <svg class="footer-link-icon" viewBox="0 0 24 24">
+                                    <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                                </svg>
+                                Reparo de Video Games
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#contact">
+                                <svg class="footer-link-icon" viewBox="0 0 24 24">
+                                    <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                                </svg>
+                                Serviço em Domicílio
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Contato Rápido</h3>
+                    <ul class="footer-links">
+                        <li>
+                            <a href="https://wa.me/555591986456752" target="_blank">
+                                <svg class="footer-link-icon" viewBox="0 0 24 24">
+                                    <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                                </svg>
+                                (55) 91 98645-6752
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://wa.me/555591986456752" target="_blank">
+                                <svg class="footer-link-icon" viewBox="0 0 24 24">
+                                    <path d="M16.75 13.96c.25.13.41.2.46.3.06.11.04.61-.21 1.18-.2.56-1.24 1.1-1.7 1.12-.46.02-.47.36-2.96-.73-2.49-1.09-3.99-3.75-4.11-3.92-.12-.17-.96-1.38-.92-2.61.05-1.22.69-1.8.95-2.04.24-.26.51-.29.68-.26h.47c.15 0 .36-.06.55.45l.69 1.87c.06.13.1.28.01.44l-.27.41-.39.42c-.12.12-.26.25-.12.5.12.26.62 1.09 1.32 1.78.91.88 1.71 1.17 1.95 1.3.24.14.39.12.54-.04l.81-.94c.19-.25.35-.19.58-.11l1.67.88M12 2a10 10 0 0 1 10 10 10 10 0 0 1-10 10c-1.97 0-3.8-.57-5.35-1.55L2 22l1.55-4.65A9.969 9.969 0 0 1 2 12 10 10 0 0 1 12 2m0 2a8 8 0 0 0-8 8c0 1.72.54 3.31 1.46 4.61L4.5 19.5l2.89-.96A7.95 7.95 0 0 0 12 20a8 8 0 0 0 8-8 8 8 0 0 0-8-8z"/>
+                                </svg>
+                                WhatsApp
+                            </a>
+                        </li>
+                        <li>
+                            <a href="mailto:contato@eletronicadigital.com.br">
+                                <svg class="footer-link-icon" viewBox="0 0 24 24">
+                                    <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                                </svg>
+                                E-mail
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://maps.google.com/?q=Rua+Lourenço+Borges+3211,+Breves+-+Pará" target="_blank">
+                                <svg class="footer-link-icon" viewBox="0 0 24 24">
+                                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                                </svg>
+                                Rua Lourenço Borges 3211, Breves - Pará
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2024 ELETRÔNICA DIGITAL - Todos os direitos reservados. | CNPJ: 12.345.678/0001-90</p>
+                <p style="margin-top: 15px; font-size: 0.9rem;">Especialistas em tecnologia, consertos e recuperação de dados</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/555591986456752" target="_blank" class="whatsapp-float">
+        <svg class="whatsapp-svg" viewBox="0 0 24 24">
+            <path d="M16.75 13.96c.25.13.41.2.46.3.06.11.04.61-.21 1.18-.2.56-1.24 1.1-1.7 1.12-.46.02-.47.36-2.96-.73-2.49-1.09-3.99-3.75-4.11-3.92-.12-.17-.96-1.38-.92-2.61.05-1.22.69-1.8.95-2.04.24-.26.51-.29.68-.26h.47c.15 0 .36-.06.55.45l.69 1.87c.06.13.1.28.01.44l-.27.41-.39.42c-.12.12-.26.25-.12.5.12.26.62 1.09 1.32 1.78.91.88 1.71 1.17 1.95 1.3.24.14.39.12.54-.04l.81-.94c.19-.25.35-.19.58-.11l1.67.88M12 2a10 10 0 0 1 10 10 10 10 0 0 1-10 10c-1.97 0-3.8-.57-5.35-1.55L2 22l1.55-4.65A9.969 9.969 0 0 1 2 12 10 10 0 0 1 12 2m0 2a8 8 0 0 0-8 8c0 1.72.54 3.31 1.46 4.61L4.5 19.5l2.89-.96A7.95 7.95 0 0 0 12 20a8 8 0 0 0 8-8 8 8 0 0 0-8-8z"/>
+        </svg>
+    </a>
+
+    <!-- Phone Float -->
+    <a href="tel:555591986456752" class="phone-float">
+        <svg viewBox="0 0 24 24">
+            <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+        </svg>
+    </a>
+
+    <script>
+        // Menu Mobile
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const navMenu = document.getElementById('nav-menu');
+
+        mobileToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            // Alterna entre ícone de menu e X
+            const menuIcon = mobileToggle.querySelector('.menu-icon');
+            if (navMenu.classList.contains('active')) {
+                menuIcon.innerHTML = '<path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>';
+            } else {
+                menuIcon.innerHTML = '<path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>';
+            }
+            
+            // Desabilitar scroll do body quando menu está aberto
+            if (navMenu.classList.contains('active')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Fechar menu ao clicar em um link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                const menuIcon = mobileToggle.querySelector('.menu-icon');
+                menuIcon.innerHTML = '<path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>';
+                document.body.style.overflow = 'auto';
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Form submission
+        const contactForm = document.getElementById('contactForm');
+        const homeServiceCheckbox = document.getElementById('home-service');
+        const addressField = document.getElementById('address');
+
+        // Mostrar/ocultar campo de endereço
+        homeServiceCheckbox.addEventListener('change', function() {
+            if (this.checked) {
+                addressField.required = true;
+                addressField.style.display = 'block';
+                addressField.parentElement.style.display = 'block';
+            } else {
+                addressField.required = false;
+                addressField.value = '';
+                addressField.style.display = 'none';
+                addressField.parentElement.style.display = 'none';
+            }
+        });
+
+        // Inicialmente esconder campo de endereço
+        addressField.style.display = 'none';
+        addressField.parentElement.style.display = 'none';
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Validação do formulário
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const device = document.getElementById('device').value;
+            const problem = document.getElementById('problem').value;
+            const homeService = homeServiceCheckbox.checked;
+            const address = addressField.value;
+            
+            if (!name || !phone || !device || !problem) {
+                alert('Por favor, preencha todos os campos obrigatórios (*)');
+                return;
+            }
+            
+            if (homeService && !address) {
+                alert('Por favor, informe o endereço para atendimento em domicílio');
+                return;
+            }
+            
+            // Simulação de envio
+            alert('Obrigado! Sua solicitação foi enviada. Entraremos em contato em até 2 horas úteis.');
+            contactForm.reset();
+            
+            // Resetar campo de endereço
+            addressField.style.display = 'none';
+            addressField.parentElement.style.display = 'none';
+            
+            // Redirecionar para WhatsApp com a mensagem
+            const serviceType = homeService ? 
+                `Serviço em Domicílio\nEndereço: ${address}` : 
+                'Cliente virá buscar/entregar na loja';
+            
+            const message = `Olá! Gostaria de um orçamento para:\n\nServiço: ${device}\nProblema: ${problem}\nTipo de Serviço: ${serviceType}\nNome: ${name}\nTelefone: ${phone}`;
+            const whatsappUrl = `https://wa.me/555591986456752?text=${encodeURIComponent(message)}`;
+            
+            // Abrir WhatsApp em nova aba
+            setTimeout(() => {
+                window.open(whatsappUrl, '_blank');
+            }, 1000);
+        });
+
+        // Smooth scroll para links internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Função para abrir WhatsApp com mensagem padrão
+        function openWhatsApp(message = 'Olá! Gostaria de informações sobre os serviços da ELETRÔNICA DIGITAL') {
+            const whatsappUrl = `https://wa.me/555591986456752?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Adicionar evento aos números de telefone que não são links
+        document.querySelectorAll('.phone-number:not([href]), .contact-text p:contains("(55)")').forEach(element => {
+            if (element.textContent.includes('(55)')) {
+                element.style.cursor = 'pointer';
+                element.addEventListener('click', function() {
+                    openWhatsApp();
+                });
+            }
+        });
+    </script>
+</body>
+</html>
